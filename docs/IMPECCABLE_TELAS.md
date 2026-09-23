@@ -19,7 +19,7 @@ Status em azul significa que a alteração foi implementada e validada.
 
 | # | Tela | Rota | Implementação | Status |
 |---|---|---|---|---|
-| 00 | [Marca / identidade](impeccable/telas/00-marca.md) | — | `docs/telas/00-marca.html` | **Critique concluído** |
+| 00 | [Marca / identidade](impeccable/telas/00-marca.md) | — | `docs/telas/00-marca.html` | **P2 em andamento** |
 | 01 | [Boas-vindas e erro](impeccable/telas/01-boas-vindas-e-erro.md) | `/bem-vindo` | `WelcomeView.vue` | <span style="color:#2563eb"><strong>P1 corrigido</strong></span> |
 | 02 | [Login](impeccable/telas/02-login.md) | `/login` | `LoginView.vue` + `AuthLayout.vue` | <span style="color:#2563eb"><strong>P1 corrigido</strong></span> |
 | 03 | [Carregando](impeccable/telas/03-carregando.md) | transversal | `docs/telas/03-carregando.html` | **Critique concluído** |
@@ -94,7 +94,22 @@ As correções serão trabalhadas na branch `correcoes-p0`; antes de alterar com
 
 ### P2 — melhorar experiência
 
-- Refinar estados, ações secundárias, tipografia, espaçamento e cores secundárias — Telas 00 a 32, conforme arquivos individuais.
+O P2 será executado em ciclos curtos, uma tela por branch:
+
+1. Revisão visual manual da tela em desktop e mobile, considerando a crítica existente e o design system.
+2. Refinamento de estados, ações secundárias, tipografia, espaçamento, contraste, cores secundárias e responsividade.
+3. Validação funcional e visual no navegador, incluindo estados vazios, carregamento, erro e autenticação quando aplicável.
+4. Execução do `impeccable detect` como segunda camada técnica; o resultado não substitui a revisão visual.
+5. Typecheck, testes relacionados e build antes da aprovação.
+6. Após aprovação: documentação da tela, integração na `main`, tag de deploy e avanço para a próxima branch.
+
+### P2 — ordem inicial
+
+- **P2-001 — Tela 00: Marca / identidade:** transformar a comparação de opções em um guia de marca, revisar tipografia, aplicações reais e elevação das superfícies.
+- **P2-002 — Telas 01–05:** revisar consistência do shell, estados de entrada, carregamento, navegação e Feed.
+- **P2-003 — Telas 06–10:** revisar salvos, coleções, perfil, configurações e publicação.
+- **P2-004 — Telas 11–19:** revisar recuperação, avisos, versões, edição, cadastro, busca e detalhes.
+- **P2-005 — Telas 20–32:** revisar rascunhos, documentos, ajuda, feedback, 404 e telas administrativas.
 
 ### P3 — acabamento
 
