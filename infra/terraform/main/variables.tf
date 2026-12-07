@@ -17,7 +17,7 @@ variable "resource_group_name" {
 variable "github_repository" {
   description = "owner/repo do GitHub, usado no subject da federação OIDC."
   type        = string
-  default     = "FagnerRumenigg/Comes-Bebes"
+  default     = "FagnerRumenigg/ComesBebes"
 }
 
 # A partir de 23/04/2026 o GitHub passou a emitir o subject claim do OIDC no
