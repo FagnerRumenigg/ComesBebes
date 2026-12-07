@@ -1,5 +1,7 @@
 # Comes&Bebes
 
+**Acesse: [comesibebes.com.br](https://comesibebes.com.br/)**
+
 O Comes&Bebes é uma rede social voltada ao compartilhamento de comidas e receitas. A aplicação permite publicar receitas, explorar o feed, buscar publicações, reagir, salvar conteúdos, acompanhar perfis e realizar a moderação da comunidade.
 
 O projeto está organizado como um monorepo, reunindo a aplicação web, a API e um serviço responsável pela validação de imagens.
@@ -7,9 +9,11 @@ O projeto está organizado como um monorepo, reunindo a aplicação web, a API e
 ## Estrutura
 
 ```text
-Comes-Bebes/
+ComesBebes/
 ├── frontend/   # Aplicação web
-└── backend/    # API, banco de dados e validador de imagens
+├── backend/    # API e validador de imagens
+├── infra/      # Terraform da produção na Azure
+└── docs/       # Planejamento e telas
 ```
 
 ## Tecnologias
@@ -41,8 +45,23 @@ Comes-Bebes/
 - PyTorch, Transformers e modelos do Hugging Face;
 - Pillow para processamento de imagens.
 
-## Documentação
+## Rodando para desenvolvimento
 
-As instruções de configuração e execução ficam nos arquivos `README.md` de cada componente. Documentos de planejamento e controle do desenvolvimento permanecem somente no ambiente local.
+Para usar o aplicativo, basta acessar o site. Os passos abaixo são para quem quer alterar o código.
 
-> As credenciais e configurações locais devem ser mantidas em arquivos `.env`, que não são versionados no Git.
+### Frontend
+Requer Node.js 22.18 ou superior.
+
+```bash
+cd frontend
+npm ci
+cp .env.example .env.local
+npm run dev
+```
+
+O endereço da API fica em `VITE_API_BASE_URL`, no `.env.local`.
+
+### Backend
+Requer JDK 25, Maven, Docker e um PostgreSQL. A configuração está em [backend/README.md](backend/README.md).
+
+> Credenciais e configurações locais ficam em arquivos `.env`, que não são versionados.
