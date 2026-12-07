@@ -5,7 +5,7 @@ Arquivo de referência: `docs/telas/00-marca.html`
 ## Status
 
 - Critique: concluído
-- Visual: aguardando o critique das demais telas
+- Visual: P2 em andamento — piloto iniciado na branch `ideia/P2-001-refino-marca`
 - Texto, cor e identidade: aguardando etapa visual
 
 ## Direção confirmada
@@ -43,7 +43,8 @@ Escolher entre borda definida ou sombra discreta para evitar aparência genéric
 
 ## Próximas etapas
 
-1. Finalizar critique das outras telas.
-2. Definir símbolo oficial.
-3. Transformar esta tela em guia final de marca.
-4. Revisar visual, tipografia, cores secundárias e aplicações.
+1. Definir símbolo oficial e destacar uma única versão como aprovada.
+2. Transformar esta tela em guia final de marca, removendo o aspecto de comparação.
+3. Adicionar aplicações reais: cabeçalho, avatar, favicon, login e uso em fundo escuro.
+4. Revisar tipografia, cores secundárias e elevação das superfícies.
+5. Validar em 20px, desktop e mobile antes de concluir o P2-001.

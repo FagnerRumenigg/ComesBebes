@@ -34,12 +34,13 @@ body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(-
 
 .stage{padding:32px 16px 70px;display:flex;justify-content:center}
 .sheet{width:100%;max-width:900px;background:var(--bg);border:1.5px solid var(--border-subtle);
-  border-radius:16px;padding:38px 36px 40px;box-shadow:0 16px 44px var(--shadow)}
+  border-radius:16px;padding:38px 36px 40px}
 h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:38px;margin-bottom:6px}
 .lead{color:var(--text-muted);font-size:16px;margin-bottom:30px}
 
 .opt{border:1.5px solid var(--border-subtle);border-radius:14px;padding:22px 24px;margin-bottom:16px}
 .opt.pick{border-color:var(--primary);border-width:2px}
+.opt:not(.pick){display:none}
 .opt h2{font-size:18px;font-weight:700;margin-bottom:3px;display:flex;align-items:center;gap:10px}
 .opt .tag{font-size:12px;font-weight:700;background:var(--primary);color:var(--on-primary);
   border-radius:99px;padding:3px 10px}
@@ -60,6 +61,21 @@ h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:38px;m
 .b{--mk-tile:var(--accent);--mk-ink:var(--primary)}
 [data-theme="dark"] .b{--mk-ink:#2d1a11}
 .c{--mk-tile:var(--brand-red);--mk-ink:#fff6e3}
+.guide{display:grid;gap:28px;margin-top:28px}
+.guide-section{border-top:1px solid var(--border-subtle);padding-top:22px}
+.guide-section h2{font-size:18px;margin-bottom:10px}
+.guide-section p,.guide-section li{color:var(--text-muted);font-size:15px}
+.guide-section ul{display:grid;gap:8px;padding-left:20px}
+.applications{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.application{display:grid;gap:10px;justify-items:center;padding:16px 10px;background:var(--surface);
+  border:1px solid var(--border-subtle);border-radius:12px;text-align:center}
+.application small{color:var(--text-muted);font-size:12px}
+.application .lockup{margin:0;display:grid;justify-items:center;gap:8px}
+.application .lockup .nm{font-size:18px}
+.usage{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.usage-card{padding:16px;background:var(--surface);border:1px solid var(--border-subtle);border-radius:12px}
+.usage-card strong{display:block;margin-bottom:4px}
+@media(max-width:640px){.sheet{padding:28px 20px 32px}.applications{grid-template-columns:repeat(2,1fr)}.usage{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -68,16 +84,16 @@ h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:38px;m
   <strong>Tema</strong>
   <button data-t="light" aria-pressed="true">Claro</button>
   <button data-t="dark" aria-pressed="false">Escuro</button>
-  <span class="note">Três tratamentos do mesmo livro. Alterne o tema para ver os dois.</span>
+  <span class="note">Guia oficial da marca. Alterne o tema para validar o contraste.</span>
 </div>
 
 <div class="stage"><div class="sheet">
-  <h1>A marca</h1>
-  <p class="lead">O livro que você já usa, em três tratamentos de cor. O desenho é o mesmo nos três — muda só a paleta. Confira principalmente o tamanho de 20px: é o que aparece no topo do celular.</p>
+  <h1>Guia da marca</h1>
+  <p class="lead">A marca oficial do Comes&amp;Bebes é um livro dourado sobre verde: memória, registro e receitas que merecem ser guardadas. Esta página define como usar o símbolo em diferentes tamanhos e superfícies.</p>
 
   <div class="opt pick">
-    <h2>A — Livro dourado sobre verde <span class="tag">minha escolha</span></h2>
-    <p>Usa só cores que já existem no sistema. Nenhum vermelho, nenhuma exceção a manter.</p>
+    <h2>A — Livro dourado sobre verde <span class="tag">marca oficial</span></h2>
+    <p>O símbolo usa apenas cores do sistema. O vermelho permanece reservado para estados de erro e não deve aparecer na marca.</p>
     <div class="sizes">
       <div class="item"><svg class="mk a" width="72" height="72" viewBox="0 0 32 32"><rect class="tile" width="32" height="32" rx="8"/><path class="book" d="M10 7.5h12a1.6 1.6 0 0 1 1.6 1.6v13.8a1.6 1.6 0 0 1-1.6 1.6H10z"/><rect class="spine" x="8.4" y="7.5" width="2.2" height="17" rx="1.1"/><path class="ribbon" d="M16.6 7.5h4.2v6.6l-2.1-1.7-2.1 1.7z"/></svg><small>72px</small></div>
       <div class="item"><svg class="mk a" width="36" height="36" viewBox="0 0 32 32"><rect class="tile" width="32" height="32" rx="8"/><path class="book" d="M10 7.5h12a1.6 1.6 0 0 1 1.6 1.6v13.8a1.6 1.6 0 0 1-1.6 1.6H10z"/><rect class="spine" x="8.4" y="7.5" width="2.2" height="17" rx="1.1"/><path class="ribbon" d="M16.6 7.5h4.2v6.6l-2.1-1.7-2.1 1.7z"/></svg><small>36px</small></div>
@@ -106,6 +122,26 @@ h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:38px;m
       <div class="item"><svg class="mk c" width="20" height="20" viewBox="0 0 32 32"><rect class="tile" width="32" height="32" rx="8"/><path class="book" d="M10 7.5h12a1.6 1.6 0 0 1 1.6 1.6v13.8a1.6 1.6 0 0 1-1.6 1.6H10z"/><rect class="spine" x="8.4" y="7.5" width="2.2" height="17" rx="1.1"/><path class="ribbon" d="M16.6 7.5h4.2v6.6l-2.1-1.7-2.1 1.7z"/></svg><small>20px</small></div>
       <div class="lockup"><svg class="mk c" width="38" height="38" viewBox="0 0 32 32"><rect class="tile" width="32" height="32" rx="8"/><path class="book" d="M10 7.5h12a1.6 1.6 0 0 1 1.6 1.6v13.8a1.6 1.6 0 0 1-1.6 1.6H10z"/><rect class="spine" x="8.4" y="7.5" width="2.2" height="17" rx="1.1"/><path class="ribbon" d="M16.6 7.5h4.2v6.6l-2.1-1.7-2.1 1.7z"/></svg><span class="nm">Comes&amp;Bebes</span></div>
     </div>
+  </div>
+  <div class="guide">
+    <section class="guide-section">
+      <h2>Aplicações principais</h2>
+      <div class="applications">
+        <div class="application"><svg class="mk a" width="38" height="38" viewBox="0 0 32 32"><rect class="tile" width="32" height="32" rx="8"/><path class="book" d="M10 7.5h12a1.6 1.6 0 0 1 1.6 1.6v13.8a1.6 1.6 0 0 1-1.6 1.6H10z"/><rect class="spine" x="8.4" y="7.5" width="2.2" height="17" rx="1.1"/><path class="ribbon" d="M16.6 7.5h4.2v6.6l-2.1-1.7-2.1 1.7z"/></svg><small>Cabeçalho</small></div>
+        <div class="application"><svg class="mk a" width="48" height="48" viewBox="0 0 32 32"><rect class="tile" width="32" height="32" rx="8"/><path class="book" d="M10 7.5h12a1.6 1.6 0 0 1 1.6 1.6v13.8a1.6 1.6 0 0 1-1.6 1.6H10z"/><rect class="spine" x="8.4" y="7.5" width="2.2" height="17" rx="1.1"/><path class="ribbon" d="M16.6 7.5h4.2v6.6l-2.1-1.7-2.1 1.7z"/></svg><small>Avatar</small></div>
+        <div class="application"><svg class="mk a" width="20" height="20" viewBox="0 0 32 32"><rect class="tile" width="32" height="32" rx="8"/><path class="book" d="M10 7.5h12a1.6 1.6 0 0 1 1.6 1.6v13.8a1.6 1.6 0 0 1-1.6 1.6H10z"/><rect class="spine" x="8.4" y="7.5" width="2.2" height="17" rx="1.1"/><path class="ribbon" d="M16.6 7.5h4.2v6.6l-2.1-1.7-2.1 1.7z"/></svg><small>Favicon · 20px</small></div>
+        <div class="application"><span class="lockup"><svg class="mk a" width="30" height="30" viewBox="0 0 32 32"><rect class="tile" width="32" height="32" rx="8"/><path class="book" d="M10 7.5h12a1.6 1.6 0 0 1 1.6 1.6v13.8a1.6 1.6 0 0 1-1.6 1.6H10z"/><rect class="spine" x="8.4" y="7.5" width="2.2" height="17" rx="1.1"/><path class="ribbon" d="M16.6 7.5h4.2v6.6l-2.1-1.7-2.1 1.7z"/></svg><span class="nm">Comes&amp;Bebes</span></span><small>Login</small></div>
+      </div>
+    </section>
+    <section class="guide-section">
+      <h2>Regras de uso</h2>
+      <div class="usage">
+        <div class="usage-card"><strong>Fundos claros</strong><p>Use o tile verde com livro dourado.</p></div>
+        <div class="usage-card"><strong>Fundos escuros</strong><p>Use a mesma combinação e confirme contraste antes de publicar.</p></div>
+        <div class="usage-card"><strong>Tamanho mínimo</strong><p>20px é o limite para o símbolo; abaixo disso, não use o nome junto.</p></div>
+        <div class="usage-card"><strong>Evitar</strong><p>Não usar vermelho, distorcer proporções ou aplicar sombra no símbolo.</p></div>
+      </div>
+    </section>
   </div>
 </div></div>
 
